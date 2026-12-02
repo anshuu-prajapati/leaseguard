@@ -1,0 +1,33 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadLeaseAndSessionBinding",
+      "Effect": "Allow",
+      "Action": "dynamodb:GetItem",
+      "Resource": [
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/LeaseAgreements",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/SessionBindings"
+      ]
+    },
+    {
+      "Sid": "CheckCooldownAndLogBlocks",
+      "Effect": "Allow",
+      "Action": ["dynamodb:Query", "dynamodb:PutItem"],
+      "Resource": "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/ClaimAuditLog"
+    },
+    {
+      "Sid": "DenyDestructiveOrBulk",
+      "Effect": "Deny",
+      "Action": [
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:DeleteTable"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

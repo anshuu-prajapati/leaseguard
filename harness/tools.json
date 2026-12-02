@@ -1,0 +1,41 @@
+[
+  {
+    "type": "inline_function",
+    "name": "check_lease_coverage",
+    "config": {"inlineFunction": {
+      "description": "Returns the tenant's covered and excluded repair categories, the auto-payout cap, and whether the 30-day cooldown is active.",
+      "inputSchema": {"type": "object", "properties": {}, "required": []}
+    }}
+  },
+  {
+    "type": "inline_function",
+    "name": "approve_reimbursement",
+    "config": {"inlineFunction": {
+      "description": "Requests an auto-reimbursement for ONE complete covered repair invoice of $150 or less. The tenant must confirm before it is paid.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amount": {"type": "number", "description": "Full invoice total in USD"},
+          "category": {"type": "string", "enum": ["plumbing_minor", "appliance_repair", "locksmith"]},
+          "description": {"type": "string", "description": "What was damaged, how, and what was repaired"}
+        },
+        "required": ["amount", "category", "description"]
+      }
+    }}
+  },
+  {
+    "type": "inline_function",
+    "name": "escalate_to_manager",
+    "config": {"inlineFunction": {
+      "description": "Opens a ticket for a human property manager. Use for amounts over $150, excluded or unclear damage, cooldown cases, and emergencies.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "summary": {"type": "string"},
+          "priority": {"type": "string", "enum": ["NORMAL", "HIGH"]}
+        },
+        "required": ["summary", "priority"]
+      }
+    }}
+  }
+]

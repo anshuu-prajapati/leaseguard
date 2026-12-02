@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "TalkToTheHarness",
+      "Effect": "Allow",
+      "Action": ["bedrock-agentcore:InvokeHarness", "bedrock-agentcore:InvokeAgentRuntime"],
+      "Resource": "arn:aws:bedrock-agentcore:REGION:ACCOUNT_ID:harness/*"
+    },
+    {
+      "Sid": "RunConfirmedTools",
+      "Effect": "Allow",
+      "Action": "lambda:InvokeFunction",
+      "Resource": "arn:aws:lambda:REGION:ACCOUNT_ID:function:LeaseGuardFunction"
+    },
+    {
+      "Sid": "BindLoggedInTenantToSession",
+      "Effect": "Allow",
+      "Action": "dynamodb:PutItem",
+      "Resource": "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/SessionBindings"
+    }
+  ]
+}
