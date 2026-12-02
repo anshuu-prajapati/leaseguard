@@ -4,6 +4,8 @@ A repair-reimbursement agent on the **Amazon Bedrock AgentCore managed harness**
 
 Built for the AWS Builder Center hackathon **"Agents, your rules."**
 
+**Project site:** https://anshuu-prajapati.github.io/leaseguard/
+
 ## The job
 
 A tenant describes a repair they paid for. LeaseGuard checks their lease, and:
