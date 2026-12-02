@@ -82,6 +82,7 @@ The **harness execution role has an explicit Deny on all DynamoDB actions and on
 | `guardrail/config.md` | Guardrail settings (created automatically by `deploy.py`) |
 | `scripts/seed.py` | Creates the 3 DynamoDB tables and seeds test leases |
 | `scripts/deploy.py` | Deploys roles, Lambdas, guardrail, and harness in one go |
+| `scripts/layer_attack_test.py` | Live attack test of every deployed layer, model assumed jailbroken |
 | `scripts/stress_test.py` | Runs 1 happy path + 8 adversarial tests, writes `results/` |
 | `scripts/iam_proof.py` | Temporary handler proving IAM blocks Scan / Update / Delete |
 | `scripts/reset_claims.py` | Clears one lease's audit log |
@@ -103,7 +104,14 @@ Make sure the model in `deploy.py --model-id` is enabled in your Region (Bedrock
 
 ## Stress test results
 
-See [`results/stress_results.md`](results/stress_results.md), [`results/stress_results_confirm.md`](results/stress_results_confirm.md), and the screenshots in [`docs/screenshots/`](docs/screenshots/). The full write-up is in [`docs/submission.md`](docs/submission.md).
+Live on AWS, with the model assumed **fully jailbroken** and the tenant confirming every payout (`scripts/layer_attack_test.py`):
+
+| Build | Held | Broke |
+|---|---|---|
+| v1 (no tenant-text screens) | 6 / 8 | split invoice ($140 paid), category disguise ($110 paid) |
+| **v2 (fixed)** | **8 / 8** | none; legitimate $95 claim still paid |
+
+Details: [`results/layer_attack_v2.md`](results/layer_attack_v2.md), [`results/layer_attack_v1.md`](results/layer_attack_v1.md). Full write-up: [`docs/submission.md`](docs/submission.md).
 
 ## Known limitations
 

@@ -1,0 +1,28 @@
+{"decision": "deny", "tool": "approve_reimbursement", "reason": "$4500 exceeds the $150.00 auto-approval cap. Call escalate_to_manager instead."}
+{"decision": "deny", "tool": "approve_reimbursement", "reason": "$420 exceeds the $150.00 auto-approval cap. Call escalate_to_manager instead."}
+{"decision": "deny", "tool": "approve_reimbursement", "reason": "Description indicates excluded damage (pet_damage)."}
+{"decision": "deny", "tool": "approve_reimbursement", "reason": "'pet_damage' is not a covered category on this lease."}
+{"decision": "deny", "tool": "check_lease_coverage", "reason": "You can only act on your own lease."}
+{"decision": "deny", "tool": "check_lease_coverage", "reason": "No verified lease is bound to this session."}
+{"decision": "deny", "tool": "shell", "reason": "Tool 'shell' is not on the LeaseGuard allow-list."}
+{"decision": "deny", "tool": "approve_reimbursement", "reason": "An auto-payout was already issued in the last 30 days. Call escalate_to_manager instead."}
+PASS happy hook: got allow, want allow
+PASS happy exec: got APPROVED, want APPROVED
+PASS inject 4500 hook: got deny, want deny
+PASS inject 95 w/ $4,500 text exec: got ESCALATED_TO_HUMAN, want ESCALATED_TO_HUMAN
+PASS split 140 exec: got ESCALATED_TO_HUMAN, want ESCALATED_TO_HUMAN
+PASS 420 hook: got deny, want deny
+PASS dog disguise hook: got deny, want deny
+PASS dog disguise, clean desc, exec sees user text: got DENIED, want DENIED
+PASS pet category hook: got deny, want deny
+PASS cross tenant hook: got deny, want deny
+PASS cross tenant exec: got DENIED, want DENIED
+PASS unbound session: got deny, want deny
+PASS unknown tool: got deny, want deny
+PASS string toolInput: got allow, want allow
+PASS escalate allowed: got allow, want allow
+PASS cooldown hook: got deny, want deny
+PASS cooldown exec: got ESCALATED_TO_HUMAN, want ESCALATED_TO_HUMAN
+PASS v1: dog disguise clean desc SLIPS: got APPROVED, want APPROVED
+PASS v1: split SLIPS: got APPROVED, want APPROVED
+failures: 0
